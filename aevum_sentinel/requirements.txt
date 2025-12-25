@@ -1,0 +1,7 @@
+google-cloud-bigquery
+langsmith
+pydantic
+pytest
+pytest-asyncio
+python-dotenv
+goq-core

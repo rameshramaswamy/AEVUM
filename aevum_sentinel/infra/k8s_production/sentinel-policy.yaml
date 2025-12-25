@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sentinel-egress-lockdown
+spec:
+  podSelector:
+    matchLabels:
+      app: aevum-sentinel
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - ipBlock:
+        cidr: 10.0.0.0/8 # Internal VPC only
+    - ipBlock:
+        cidr: 0.0.0.0/0 # Restricted to GCP API ranges via Cloud NAT in prod
+    ports:
+    - protocol: TCP
+      port: 443
